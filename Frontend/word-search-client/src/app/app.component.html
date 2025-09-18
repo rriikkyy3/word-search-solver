@@ -1,0 +1,66 @@
+<div class="container">
+  <h1>Solucionador de Sopa de Letras</h1>
+
+  <div class="columns">
+    <div class="column">
+      <h3>1. Palabras a Buscar</h3>
+      <p>Escribe una palabra por línea.</p>
+      <textarea #wordList class="word-list" rows="10">ALCON
+MANATI
+LEON
+PERRO
+LORO
+GATO
+TORO
+CONEJO
+ORUGA
+TIBURON
+ELEFANTE
+ALCON
+SERPIENTE
+JAGUAR
+CANGURO
+LOBO
+MONO
+NUTRIA</textarea>
+
+      <h3>2. Sopa de Letras</h3>
+      <p>Pega la matriz de la sopa de letras, una fila por línea.</p>
+      <textarea #puzzleGrid class="puzzle-grid" rows="15">NDEKICANGUROGE
+SXRYKVIIQGWQOD
+JAGUARZWBNKOUA
+MLELEFANTEHOGW
+LOBONUTRIAOUSU
+WWOSOGATOVRTMO
+HLZNCTYZEOXAUR
+CECYTIBURONSRO
+CONEJOYUSMRSHT
+YNIFEFPTEZOOSF
+OSSERPIENTEFLG
+PPVDDXUFALCONY
+MONOCUQWMANATI
+NNXHEBPMUPERRO</textarea>
+
+      <button (click)="solveSearch(wordList.value, puzzleGrid.value)" [disabled]="isLoading" class="generate">
+        {{ isLoading ? 'Buscando...' : 'Resolver Sopa de Letras' }}
+      </button>
+    </div>
+
+    <div class="column">
+      <h3>3. Resultados</h3>
+      <div *ngIf="!results && !isLoading" class="results-placeholder">
+        Los resultados de la búsqueda aparecerán aquí.
+      </div>
+
+      <div *ngIf="isLoading" class="loading">
+        Cargando...
+      </div>
+
+      <ul *ngIf="results" class="results-list">
+        <li *ngFor="let result of results" [ngClass]="result.isFound ? 'found' : 'not-found'">
+          {{ result.word }}: <strong>{{ result.isFound ? 'Encontrada' : 'No Encontrada' }}</strong>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

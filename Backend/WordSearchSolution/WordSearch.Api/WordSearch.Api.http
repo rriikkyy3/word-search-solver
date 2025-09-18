@@ -1,0 +1,19 @@
+@WordSearch.Api_HostAddress = http://localhost:5235
+
+###
+
+# Petición para resolver la sopa de letras
+POST {{WordSearch.Api_HostAddress}}/api/wordsearch/solve
+Content-Type: application/json
+
+{
+  "words": [
+    "LEON",
+    "CASA"
+  ],
+  "puzzle": [
+    "ASDFLEONFGHJ",
+    "ZXCVBCASASDF",
+    "QWERTYUIOPKL"
+  ]
+}
